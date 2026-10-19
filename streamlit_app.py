@@ -11,6 +11,7 @@ Palet Warna: https://psd-interpolasi.basisdata2-c.my.id/
 Typography: IBM Plex Sans
 Icons: Heroicons SVG (Strict Inline Sizing, Tanpa Emote)
 Visualisasi: Menampilkan KEDUA Peta Interaktif Secara Bersamaan
+
 """
 
 from pathlib import Path
