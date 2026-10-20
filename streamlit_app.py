@@ -239,24 +239,28 @@ st.markdown("""
 # ==============================================================================
 # 4. HELPER RESOLUSI FILE & CACHING
 # ==============================================================================
+BASE_DIR = Path(__file__).resolve().parent
+
 def cari_file(nama_file: str) -> Path | None:
     """Mencari file aset di berbagai kemungkinan folder."""
     kandidat = [
+        BASE_DIR / nama_file,
+        BASE_DIR / "maps" / nama_file,
+        BASE_DIR / "data" / nama_file,
+        BASE_DIR / "data/Klasifikasi" / nama_file,
+        BASE_DIR / "views/klasifikasi-spasial" / nama_file,
+        BASE_DIR / "data/Klasifikasi/hasil_rf" / nama_file,
+        BASE_DIR / "data/Klasifikasi/hasil_rf_piksel" / nama_file,
+        BASE_DIR / "data/Klasifikasi/land" / nama_file,
+        BASE_DIR / "hasil_rf" / nama_file,
+        BASE_DIR / "_static" / nama_file,
         Path(nama_file),
-        Path("maps") / nama_file,
-        Path("data") / nama_file,
-        Path("data/Klasifikasi") / nama_file,
-        Path("views/klasifikasi-spasial") / nama_file,
-        Path("data/Klasifikasi/hasil_rf") / nama_file,
-        Path("data/Klasifikasi/hasil_rf_piksel") / nama_file,
-        Path("data/Klasifikasi/land") / nama_file,
-        Path("hasil_rf") / nama_file,
-        Path("_static") / nama_file,
     ]
     for path in kandidat:
         if path.exists():
             return path
     return None
+
 
 
 @st.cache_data

@@ -4,8 +4,3 @@ backgroundColor = "#F2F5F7"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#18232F"
 font = "sans serif"
-
-[server]
-maxUploadSize = 200
-enableCORS = false
-enableXsrfProtection = true
